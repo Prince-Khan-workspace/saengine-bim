@@ -18,8 +18,9 @@ import { ISaengineProject, ISaengineProjectService } from '../../../services/sae
 import { ImportReportEditor } from './importReportEditor.js';
 import { ImportReportInput } from './importReportInput.js';
 import { PROJECT_MENU } from './projectMenu.js';
+import { IMPORT_STRUCTURAL_UI_COMMAND } from '../common/projectCommands.js';
 import { StructuralImportFlows } from './structuralImportFlows.js';
-import { IImportStructuralCommandArgs, IMPORT_STRUCTURAL_UI_COMMAND, sameFolder, SHOW_IMPORT_REPORT_COMMAND } from './structuralImportModel.js';
+import { IImportStructuralCommandArgs, sameFolder, SHOW_IMPORT_REPORT_COMMAND } from './structuralImportModel.js';
 
 /*
  * Import from ETABS, SAFE, STAAD.Pro or SAP2000 (≡ File menu, the sidebar's ≡ menu, the start page):

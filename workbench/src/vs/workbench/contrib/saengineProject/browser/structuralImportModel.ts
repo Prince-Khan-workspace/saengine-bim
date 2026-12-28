@@ -16,8 +16,6 @@ import { formatNumber } from '../../../services/saengineProject/common/formattin
 /** `{path, destParent, name}` -> `{root, report}` (read with {@link readImportResult}). */
 export const STRUCTURAL_IMPORT_COMMAND = 'saengine.import.structural';
 
-/** The UI command (start page, ≡ File menu): `{path, destParent, name, open}`; any left out is asked. */
-export const IMPORT_STRUCTURAL_UI_COMMAND = 'saengine.project.importStructural';
 /** Opens the report of the last import again. */
 export const SHOW_IMPORT_REPORT_COMMAND = 'saengine.project.showImportReport';
 
