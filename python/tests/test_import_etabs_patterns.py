@@ -369,7 +369,7 @@ def test_fluid_pattern_and_combinations(project) -> None:  # type: ignore[no-unt
 
 
 def test_point_and_frame_loads_become_member_loads(project) -> None:  # type: ignore[no-untyped-def]
-    from saengine.fem.member_loads import member_loads
+    from saengine.structural.member_loads import member_loads
 
     # The frame load on B1 (10 kN/m over 6 m) and the point load at point 3 of L1 (20 kN, at
     # the top of the column below it) are SAEngine member loads on their story only.

@@ -389,8 +389,8 @@ def joint_details(ctx: FeatureContext, values: dict[str, Any]) -> dict[str, Any]
 )
 def bolts_welds(ctx: FeatureContext, values: dict[str, Any]) -> dict[str, Any]:
     """Compute fabrication fastener shear resistance via saengine.design.steel_connections."""
+    from saengine.codes.report_clauses import in_force
     from saengine.design import steel_connections as sc
-    from saengine.report.clauses import in_force
 
     require_bim(ctx)
     qty = int(values["quantity"])

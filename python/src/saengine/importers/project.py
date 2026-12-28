@@ -5,7 +5,7 @@
 ``.$2k``: :mod:`saengine.importers.sap2000`; ``.f2k`` / ``.$f2``:
 :mod:`saengine.importers.safe`), writes the project into ``<dest>/<name>`` (the
 parts 02-06, the manifest and ``import-report.json``; the other parts are filled in when the
-project is opened, or by :func:`saengine.pipeline.project` callers) and returns its report.
+project is opened, or by :func:`saengine.project.folder` callers) and returns its report.
 Section names the file gives without dimensions are looked up in SAEngine's standard section
 table (:mod:`saengine.library.steel_sections`: ``IPE300``, ``HEA 200``, ``SHS100X100X5``, ...).
 """

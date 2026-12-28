@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from saengine.codes.report_clauses import in_force
 from saengine.design import steel_connections as sc
 from saengine.features import (
     FeatureContext,
@@ -17,7 +18,6 @@ from saengine.features import (
     text,
 )
 from saengine.features.bim_common import element_rows, require_bim, write_bim_csv, write_bim_json
-from saengine.report.clauses import in_force
 
 
 def _check_member_exists(data: dict[str, Any], member_id: str) -> str:

@@ -41,7 +41,7 @@ def export_ifc_model(ctx: FeatureContext, values: dict[str, Any]) -> dict[str, A
             if isinstance(object_data, dict)
             else ObjectLibrary()
         )
-        from saengine.library.ifc import export_ifc
+        from saengine.bim.ifc import export_ifc
 
         schema = "IFC2X3" if values["schema"].upper() == "IFC2X3" else "IFC4"
         model, _, omitted = export_ifc(
