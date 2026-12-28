@@ -124,8 +124,10 @@ def import_structural(
         (root / folder).mkdir(exist_ok=True)
         if main is not None and not (root / folder / main[0]).exists():
             from saengine.project.new_building import starting_file
+            from saengine.project.saving import like_file, save_part
 
-            (root / folder / main[0]).write_text(starting_file(main[1]), encoding="utf-8")
+            path = root / folder / main[0]
+            save_part(path, like_file(path, starting_file(main[1])))
     # U2: what the import brought in that the guardrails block (a value in the wrong unit, a
     # bar size the code pack does not have) is a problem to fix before the analysis.
     from saengine.library.guardrails import project_problems
