@@ -15,13 +15,13 @@ from pathlib import Path
 
 import pytest
 
-from saengine.fem.member_loads import member_loads
 from saengine.importers.common import ITEMS, ImportReport, ProjectBuilder, file_combinations
 from saengine.importers.etabs import read_e2k
 from saengine.importers.neutral import build
 from saengine.importers.sap2000 import read_sap2000_text
 from saengine.importers.staad import read_staad_text
 from saengine.library import line_loads as ll
+from saengine.structural.member_loads import member_loads
 
 DATA = Path(__file__).parent / "data" / "import"
 

@@ -60,7 +60,7 @@ function formatElevation(mm: number): string {
 const FLOOR_PLAN_SCHEMA_ID = 'saengine.floorPlan/1';
 const STRUCTURE_SCHEMA_ID = 'saengine.structure/1';
 
-/** Desktop commands of the Python models (see `saengine.library.bim` and `saengine.library.ifc`). */
+/** Desktop commands of the Python models (see `saengine.library.bim` and `saengine.bim.ifc`). */
 const GENERATE_COMMAND = 'saengine.bim.generate';
 const GENERATE_FROM_STRUCTURE_COMMAND = 'saengine.bim.generateFromStructure';
 const IFC_COMMAND = 'saengine.bim.ifc';
@@ -146,15 +146,15 @@ const LAYER_LABELS: { readonly [layer in BuildingLayer]: string } & { readonly r
 	rebar: localize('layer.rebar', "Reinforcement"),
 };
 
-/** Ids of the reinforcement in the IFC's id map: `rebar:<element>/<n>` (see `saengine.library.ifc_rebar`). */
+/** Ids of the reinforcement in the IFC's id map: `rebar:<element>/<n>` (see `saengine.bim.ifc_rebar`). */
 const REBAR_ID = 'rebar:';
 
-/** Ids of the architecture's elements in the IFC's id map (see `saengine.library.architecture_ifc`). */
+/** Ids of the architecture's elements in the IFC's id map (see `saengine.bim.architecture_ifc`). */
 const ARCHITECTURE_ID = 'arch:';
 
 /**
  * Lists of 7 MEP (`mep.json`) whose items the coordination model draws in 3D (see
- * `saengine.library.ifc`): picking one shows it in Properties with a link to 7 MEP.
+ * `saengine.bim.ifc`): picking one shows it in Properties with a link to 7 MEP.
  */
 const MEP_LISTS: readonly { readonly path: readonly string[]; readonly label: string }[] = [
 	{ path: ['equipment'], label: localize('mep.equipment', "Equipment") },

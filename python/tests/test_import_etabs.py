@@ -275,8 +275,8 @@ def test_etabs_2013_combination_terms_and_response_spectrum() -> None:
 def test_imported_frame_analyses_with_its_loads(tmp_path: Path) -> None:
     """Round trip: import, derive the analysis model, run the gravity cases; the base reactions
     of the imported combination equal the factored loads of the source model."""
-    from saengine.fem.combinations import combination_results
     from saengine.fem.derive import derive_fem
+    from saengine.structural.combinations import combination_results
 
     project = read_e2k(FRAME)
     d = derive_fem(project.bim, project.objects, project.materials, project.settings, {"bim": "x"})
