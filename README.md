@@ -2,9 +2,7 @@
 
 The engineer builds the 3D model of the building from the floor plan here, adds what a plan does not hold (openings, stairs, inclined members, end releases) and reviews it with sections, measurements and phases. The model is exported as IFC, and structural models can be imported from text files of other analysis programs. Analysis, quantities and coordination read the building model.
 
-> **Status: template, no code here yet.** The working app is still the single program in
-> [saengine](https://github.com/Prince-Khan-workspace/saengine) (alpha). It is being split into separate programs, and this repository is
-> where this one will live. It moves in stage 4 of the [plan](https://github.com/Prince-Khan-workspace/saengine/blob/f75a99410f8332e6855b68352e86024010f46715/docs/app-split-plan.md).
+> **Status: first export, 0.1.0.** This repository holds the code of SAEngine 3D BIM: its Python modules, its screens, its tests and its program definition; the history of its files comes from [saengine](https://github.com/Prince-Khan-workspace/saengine), at commit `39b838db9723`. Exported files are edited there and arrive here with the next export; this repository's own files are described in [AGENTS.md](AGENTS.md).
 
 ## Tabs
 
