@@ -430,7 +430,7 @@ def bolts_welds(ctx: FeatureContext, values: dict[str, Any]) -> dict[str, Any]:
 def cnc_data(ctx: FeatureContext, values: dict[str, Any]) -> dict[str, Any]:
     """Export project fabrication parts as DSTV or a part-list file."""
     require_bim(ctx)
-    from saengine.fabrication.export import FabricationError, export_nc, fabrication_model
+    from saengine.fabrication.nc_export import FabricationError, export_nc, fabrication_model
 
     try:
         model, _ = fabrication_model(ctx.root)

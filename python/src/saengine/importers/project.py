@@ -127,7 +127,7 @@ def import_structural(
             from saengine.project.saving import like_file, save_part
 
             path = root / folder / main[0]
-            save_part(path, like_file(path, starting_file(main[1])))
+            save_part(path, like_file(path, starting_file(main[1])), whole=True)
     # U2: what the import brought in that the guardrails block (a value in the wrong unit, a
     # bar size the code pack does not have) is a problem to fix before the analysis.
     from saengine.library.guardrails import project_problems

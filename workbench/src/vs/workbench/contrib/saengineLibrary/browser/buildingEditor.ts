@@ -18,7 +18,7 @@ import { ThemeIcon } from '../../../../base/common/themables.js';
 import { ITextModel } from '../../../../editor/common/model.js';
 import { IResolvedTextEditorModel, ITextModelService } from '../../../../editor/common/services/resolverService.js';
 import { localize } from '../../../../nls.js';
-import { ICommandService } from '../../../../platform/commands/common/commands.js';
+import { CommandsRegistry, ICommandService } from '../../../../platform/commands/common/commands.js';
 import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
 import { IEditorOptions } from '../../../../platform/editor/common/editor.js';
 import { Emitter } from '../../../../base/common/event.js';
@@ -1441,6 +1441,9 @@ export class BuildingEditor extends JsonDocumentEditor implements IPartSectionPa
 			// An item of the architecture (05 Floor Plan/architecture.json): edited in its own editor.
 			appendPropertyHeading(panel, this.selectedElement.slice(ARCHITECTURE_ID.length), localize('building.architectureItem', "Architecture"));
 			appendPropertyNote(panel, localize('building.architectureNote', "Architecture is physical only: it adds no stiffness to the analysis. Its loads come in a later round."));
+			if (!CommandsRegistry.getCommand('saengine.architecture.open')) {
+				return;
+			}
 			propertyLink(panel, localize('building.openArchitecture', "Open in Architecture"), () => void this.commands.executeCommand('saengine.architecture.open'), this.propertiesDisposables);
 			return;
 		}

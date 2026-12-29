@@ -15,6 +15,7 @@ import { IFileDialogService } from '../../../../platform/dialogs/common/dialogs.
 import { IFileService } from '../../../../platform/files/common/files.js';
 import { INotificationService } from '../../../../platform/notification/common/notification.js';
 import { IQuickInputService, IQuickPickItem } from '../../../../platform/quickinput/common/quickInput.js';
+import { ownsPart, thisProgram } from '../../../../platform/saengine/common/program.js';
 import { ISaengineProjectService } from '../../../services/saengineProject/common/saengineProject.js';
 import { addDays, bimExtents, daysBetween, elementDates, ElementDates, ISchedule, OFFICE_REQUEST_COMMAND, parsePhasing, PHASING_FILE, phaseStates, PhaseState, SCHEDULE_FILE } from './officeModel.js';
 
@@ -134,10 +135,11 @@ export class BimStudies extends Disposable {
 			new SubmenuAction('saengine.bim.render', localize('bimStudies.render', "Render"), this.presetActions),
 			this.walkAction,
 			this.stillAction,
-			this.sunAction,
+			// The sun is HVAC's to work out, and the survey the ground's.
+			...(ownsPart(thisProgram, 'mep') ? [this.sunAction] : []),
 			new Separator(),
 			this.fourDAction,
-			this.terrainAction,
+			...(ownsPart(thisProgram, 'soil') ? [this.terrainAction] : []),
 			this.phaseMenu,
 		];
 	}
@@ -236,7 +238,13 @@ export class BimStudies extends Disposable {
 			return;
 		}
 		if (this.terrainShown) {
-			await this.loadTerrain(viewer);
+			try {
+				await this.loadTerrain(viewer);
+			} catch (error) {
+				this.terrainShown = false;
+				this.terrainAction.checked = false;
+				throw error;
+			}
 		} else {
 			viewer.setTerrain?.(undefined);
 		}
